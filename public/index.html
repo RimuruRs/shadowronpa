@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Русскоязычный справочник ShadowRonpa по картам, персонажам и предметам Danganronpa Next в VRChat.">
+  <meta name="theme-color" content="#15121d">
+  <link rel="icon" type="image/webp" href="images/shadowronpa-icon.webp">
+  <title>ShadowRonpa — Danganronpa Next</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalog.js"></script>
+  <script defer src="images.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="shell top-inner">
+    <a class="brand" href="./"><img class="brand-mark" src="images/shadowronpa-icon.webp" alt="" width="40" height="40">Shadow<span>Ronpa</span></a>
+    <a class="wiki" href="https://danganronpanext.wiki.gg/">Оригинальная Wiki</a>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="shell hero-inner">
+      <div>
+        <p class="context">Справочник ShadowRonpa для VRChat</p>
+        <h1>Danganronpa <em>Next</em></h1>
+        <p class="intro">Способности персонажей, эффекты предметов и правила их применения.</p>
+        <div class="search">
+          <span class="lens" aria-hidden="true"></span>
+          <input id="query" type="search" aria-label="Поиск персонажа или карты" placeholder="Имя персонажа или название карты" autocomplete="off">
+          <button type="button" id="clear" hidden aria-label="Очистить поиск">×</button>
+        </div>
+        <div class="quick" aria-label="Примеры поиска">
+          <button type="button">Кокичи</button><button type="button">Противоядие</button><button type="button">Truth Bullet</button>
+        </div>
+      </div>
+      <img class="group-banner" src="images/shadowronpa-banner.webp" alt="Баннер группы ShadowRonpa с Монокумой и персонажами Danganronpa" width="1673" height="940">
+    </div>
+  </section>
+  <section id="catalog" class="shell catalog">
+    <div class="title-row"><h2>Каталог</h2><p id="status" role="status"></p></div>
+    <div id="filters" class="filters" aria-label="Раздел каталога"></div>
+    <section id="characters-block" class="catalog-block" aria-labelledby="characters-label">
+      <div class="block-heading"><h3 id="characters-label">Персонажи</h3><p class="block-count"></p></div>
+      <div class="grid"></div>
+      <button class="more" type="button" hidden>Ещё персонажи</button>
+    </section>
+    <section id="items-block" class="catalog-block" aria-labelledby="items-label">
+      <div class="block-heading"><h3 id="items-label">Предметы</h3><p class="block-count"></p></div>
+      <div class="grid"></div>
+      <button class="more" type="button" hidden>Ещё предметы</button>
+    </section>
+    <div id="empty" class="empty" hidden><h3>Ничего не найдено</h3><p>Попробуй ввести часть имени или названия. Поиск работает на русском и английском.</p><button type="button" id="reset">Показать весь каталог</button></div>
+  </section>
+</main>
+<footer class="shell">
+  <p id="editor-entry" hidden><a href="/signin-with-chatgpt?return_to=/" target="_top">Вход для владельца</a></p>
+  <details id="glossary"><summary>Термины игры</summary><p></p></details>
+  <p>Русские переводы ShadowRonpa по документам группы и Wiki. Источник правил — <a href="https://danganronpanext.wiki.gg/">Danganronpa Next Wiki</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.ru">CC BY-SA 4.0</a>.</p>
+  <p>Изображения карт принадлежат команде Danganronpa Next и правообладателям оригинальных материалов. Источник каждого изображения указан в карточке.</p>
+</footer>
+<dialog id="detail" aria-labelledby="detail-title">
+  <button class="close" type="button" aria-label="Закрыть карточку" autofocus>×</button>
+  <div id="detail-content"></div>
+</dialog>
+<noscript>Включи JavaScript, чтобы воспользоваться каталогом и поиском.</noscript>
+</body>
+</html>
